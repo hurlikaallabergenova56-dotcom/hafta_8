@@ -1,0 +1,24 @@
+SELECT *
+FROM siparis_detay
+INNER JOIN siparisler
+
+ON siparis_detay.order_id=siparisler.order_id
+SELECT        store_name, phone
+FROM            magazalar
+WHERE        (quantity BETWEEN 20 AND 25)
+SELECT        store_id, product_id, quantity
+FROM            stok
+WHERE        (quantity < 14)
+
+
+SELECT        first_name
+FROM            calisanlar
+UNION
+SELECT        product_name
+FROM            urunler
+
+SELECT        TOP (200) product_id, product_name, brand_id, category_id, model_year, list_price
+FROM            urunler
+WHERE        (model_year BETWEEN 2016 AND 2018) AND (list_price <
+                             (SELECT        AVG(list_price) AS Expr1
+                               FROM            urunler AS urunler_1))
